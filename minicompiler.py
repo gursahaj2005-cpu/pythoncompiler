@@ -81,8 +81,10 @@ class Lexer:
                 continue
 
             # Comments: '#' to end of line.
+            # (chr(10) is the newline character; written this way so the source
+            #  survives copy-paste without a backslash escape being mangled.)
             if c == "#":
-                while self.i < n and text[self.i] != "\n":
+                while self.i < n and text[self.i] != chr(10):
                     self.i += 1
                 continue
 
